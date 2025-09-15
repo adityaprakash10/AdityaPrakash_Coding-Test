@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <h2>Create a New Order</h2>
+  <p>Select products from the list below to add them to your order.</p>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="list-group mb-3">
+      <label *ngFor="let product of allProducts" class="list-group-item">
+        <input
+          class="form-check-input me-2"
+          type="checkbox"
+          [value]="product._id"
+          (change)="onProductChange(product._id, $event)">
+        {{ product.name }} - {{ product.price | currency:'USD' }}
+      </label>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <button type="submit" class="btn btn-success" [disabled]="selectedProductIds.length === 0">Place Order</button>
+    <a routerLink="/products" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>

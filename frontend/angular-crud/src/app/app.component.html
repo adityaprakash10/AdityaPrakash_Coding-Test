@@ -1,0 +1,33 @@
+<!-- The main navigation bar. It is only visible when a 'currentUser' object exists (i.e., the user is logged in). -->
+<nav *ngIf="currentUser" class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <!-- The "MEAN App" brand link has been removed from here. -->
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/orders" routerLinkActive="active">My Orders</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right side of the navbar: User info and Logout button -->
+    <div class="d-flex align-items-center text-light">
+      <span>Welcome, {{ currentUser.username }} (ID: {{ currentUser.id }})</span>
+      <button class="btn btn-outline-light ms-3" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- This is where the content of the currently active route will be displayed -->
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>
